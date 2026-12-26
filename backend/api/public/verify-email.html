@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Ice Skating</title>
+  <link rel="stylesheet" href="/auth-ui/auth.css">
+  <script src="/auth-ui/auth.js" defer></script>
+</head>
+<body data-page="verify">
+  <main>
+    <h1>Ice Skating</h1>
+    <p data-text="verifyIntro"></p>
+    <div id="terms" hidden>
+      <label><input id="accept" type="checkbox"><span data-text="terms"></span></label>
+      <a href="/eula" target="_blank" rel="noopener" data-text="eula"></a>
+      <a href="/privacy" target="_blank" rel="noopener" data-text="privacy"></a>
+    </div>
+    <button id="submit" type="button" data-text="verifyButton"></button>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>

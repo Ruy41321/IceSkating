@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 370" width="1000" height="370" role="img">
+<title>Timeline of a predicted move</title>
+<style>text{font-family:"Segoe UI",Helvetica,Arial,sans-serif}.m{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace}</style>
+<defs><marker id="aa9c3dd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a9c3dd"/></marker><marker id="affc94d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffc94d"/></marker><marker id="a7cf3ff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7cf3ff"/></marker><marker id="aff7b72" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff7b72"/></marker><marker id="a7ee0a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7ee0a1"/></marker></defs>
+<rect width="1000" height="370" rx="16" fill="#12203a"/>
+<text x="150" y="86" font-size="17" fill="#eef5fa" text-anchor="end" font-weight="700" xml:space="preserve">Your game</text>
+<line x1="170" y1="80" x2="960" y2="80" stroke="#3b5a86" stroke-width="1.5" stroke-linecap="round"/>
+<text x="150" y="186" font-size="17" fill="#eef5fa" text-anchor="end" font-weight="700" xml:space="preserve">Server</text>
+<line x1="170" y1="180" x2="960" y2="180" stroke="#3b5a86" stroke-width="1.5" stroke-linecap="round"/>
+<text x="150" y="286" font-size="17" fill="#eef5fa" text-anchor="end" font-weight="700" xml:space="preserve">Partner&#x27;s game</text>
+<line x1="170" y1="280" x2="960" y2="280" stroke="#3b5a86" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="210" y="62" width="440" height="36" rx="8" fill="#ffc94d" stroke="#ffc94d" stroke-width="1.5" />
+<text x="430.0" y="85" font-size="14" fill="#12203a" text-anchor="middle" font-weight="700" xml:space="preserve">slides at once, towards the predicted cell</text>
+<rect x="280" y="162" width="440" height="36" rx="8" fill="#7cf3ff" stroke="#7cf3ff" stroke-width="1.5" />
+<text x="500.0" y="185" font-size="14" fill="#12203a" text-anchor="middle" font-weight="700" xml:space="preserve">same slide on the grid, same duration</text>
+<rect x="350" y="262" width="440" height="36" rx="8" fill="#8fd3f2" stroke="#8fd3f2" stroke-width="1.5" />
+<text x="570.0" y="285" font-size="14" fill="#12203a" text-anchor="middle" font-weight="700" xml:space="preserve">animates the same move</text>
+<line x1="215" y1="100" x2="276" y2="160" stroke="#ffc94d" stroke-width="2.5" stroke-linecap="round" marker-end="url(#affc94d)"/>
+<line x1="285" y1="200" x2="346" y2="260" stroke="#7cf3ff" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a7cf3ff)"/>
+<line x1="724" y1="160" x2="785" y2="100" stroke="#7ee0a1" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a7ee0a1)"/>
+<line x1="724" y1="200" x2="785" y2="260" stroke="#7ee0a1" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a7ee0a1)"/>
+<rect x="790" y="62" width="150" height="36" rx="8" fill="#7ee0a1" stroke="#7ee0a1" stroke-width="1.5" />
+<text x="865.0" y="85" font-size="14" fill="#12203a" text-anchor="middle" font-weight="700" xml:space="preserve">position confirmed</text>
+<rect x="800" y="262" width="140" height="36" rx="8" fill="#7ee0a1" stroke="#7ee0a1" stroke-width="1.5" />
+<text x="870.0" y="285" font-size="14" fill="#12203a" text-anchor="middle" font-weight="700" xml:space="preserve">confirmed</text>
+<text x="210" y="46" font-size="14" fill="#a9c3dd" text-anchor="start" font-weight="400" xml:space="preserve">input</text>
+<text x="238" y="140" font-size="14" fill="#a9c3dd" text-anchor="end" font-weight="400" xml:space="preserve">direction</text>
+<text x="765" y="140" font-size="14" fill="#a9c3dd" text-anchor="start" font-weight="400" xml:space="preserve">final position</text>
+<line x1="170" y1="334" x2="960" y2="334" stroke="#a9c3dd" stroke-width="1.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<text x="565" y="356" font-size="14" fill="#a9c3dd" text-anchor="middle" font-weight="400" xml:space="preserve">time</text>
+</svg>

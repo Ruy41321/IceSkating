@@ -1,0 +1,21 @@
+[gd_resource type="Theme" load_steps=4 format=3]
+
+[ext_resource type="FontFile" path="res://art/fonts/Fredoka/Fredoka-Variable.ttf" id="1_font"]
+
+[sub_resource type="FontVariation" id="FontVariation_regular"]
+base_font = ExtResource("1_font")
+variation_opentype = {
+2003265652: 500
+}
+spacing_space = 2
+
+[sub_resource type="FontVariation" id="FontVariation_bold"]
+base_font = ExtResource("1_font")
+variation_opentype = {
+2003265652: 650
+}
+spacing_space = 2
+
+[resource]
+default_font = SubResource("FontVariation_regular")
+RichTextLabel/fonts/bold_font = SubResource("FontVariation_bold")

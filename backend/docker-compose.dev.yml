@@ -1,0 +1,42 @@
+# Development overlay: docker compose -f docker-compose.yml -f docker-compose.dev.yml ...
+# Never use it in production: it catches every email in Mailpit, relaxes the
+# rate limits and publishes the database on the host's loopback.
+#
+#   API:     http://localhost:8080/api/v1/
+#   Mailpit: http://localhost:8025 (web UI and REST API, used by the API tests)
+#   DB:      localhost:5432 (any PostgreSQL client)
+#   Internal API listener: http://localhost:8082/api/v1/ (needs X-Internal-Token)
+
+services:
+  mailpit:
+    image: axllent/mailpit:v1.21.8
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+    mem_limit: 64m
+    networks: [backend]
+
+  db:
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  api:
+    environment:
+      NODE_ENV: development
+      PUBLIC_BASE_URL: http://localhost:8080
+      MAIL_TRANSPORT: smtp
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      SMTP_SECURITY: none
+      SMTP_USERNAME: ""
+      SMTP_PASSWORD: ""
+      MAIL_FROM_ADDRESS: iceskating@localhost
+      RATE_LIMIT_REGISTER_PER_HOUR: 1000
+      RATE_LIMIT_LOGIN_FAILURES_PER_15MIN: 1000
+      RATE_LIMIT_TOKEN_REDEEM_PER_15MIN: 1000
+      RATE_LIMIT_MAIL_PER_15MIN: 1000   # per recipient stays at 3: the tests check it
+    ports:
+      - "127.0.0.1:8082:3001"   # internal listener, for the API tests only
+    depends_on:
+      mailpit:
+        condition: service_started

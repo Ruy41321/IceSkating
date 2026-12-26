@@ -1,0 +1,6 @@
+.vscode/
+build/
+# EOSG native libraries, installed by tools/install_eosg.sh
+srcs/addons/epic-online-services-godot/
+# EOS credentials (template: srcs/eos_credentials.cfg.example)
+srcs/eos_credentials.cfg

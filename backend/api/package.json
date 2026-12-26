@@ -1,0 +1,25 @@
+{
+  "name": "iceskating-api",
+  "version": "2.0.0",
+  "description": "Ice Skating backend API: accounts, leaderboards and the game server's internal routes",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "author": "Luigi Pennisi",
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "dependencies": {
+    "argon2": "^0.41.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^7.0.3",
+    "pg": "^8.16.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

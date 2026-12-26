@@ -1,0 +1,107 @@
+# Ice Skating backend (production). TLS is terminated by Caddy on the host, which proxies
+# https://<domain>/ -> api and wss://<domain>/ws -> game_server. Both are published on the
+# host's loopback only. Development: add docker-compose.dev.yml (see README.md).
+name: iceskating
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-iceskating}
+      POSTGRES_USER: ${POSTGRES_USER:-iceskating}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    # Small footprint: it runs on a small server. Terse errors: the details would write to the log the
+    # values of the refused row, such as the email of someone who registers twice.
+    command: ["postgres", "-c", "shared_buffers=32MB", "-c", "max_connections=30", "-c", "work_mem=2MB", "-c", "log_error_verbosity=terse"]
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    mem_limit: 256m
+    logging: *logging
+    networks: [backend]
+
+  # One API, two listeners: 3000 public (published on loopback, behind Caddy), 3001 internal
+  # (game server only: never published, and it also requires X-Internal-Token).
+  api:
+    build: ./api
+    image: iceskating-api:local
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      POSTGRES_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB:-iceskating}
+      POSTGRES_USER: ${POSTGRES_USER:-iceskating}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      INTERNAL_API_SECRET: ${INTERNAL_API_SECRET:?set INTERNAL_API_SECRET in .env}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:?set PUBLIC_BASE_URL in .env}
+      MAIL_TRANSPORT: ${MAIL_TRANSPORT:-smtp}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_SECURITY: ${SMTP_SECURITY:-tls}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Ice Skating}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-loopback,172.16.0.0/12}
+      RATE_LIMIT_GLOBAL_PER_15MIN: ${RATE_LIMIT_GLOBAL_PER_15MIN:-300}
+      RATE_LIMIT_LOGIN_FAILURES_PER_15MIN: ${RATE_LIMIT_LOGIN_FAILURES_PER_15MIN:-10}
+      RATE_LIMIT_REGISTER_PER_HOUR: ${RATE_LIMIT_REGISTER_PER_HOUR:-5}
+      RATE_LIMIT_TOKEN_REDEEM_PER_15MIN: ${RATE_LIMIT_TOKEN_REDEEM_PER_15MIN:-20}
+      RATE_LIMIT_MAIL_PER_15MIN: ${RATE_LIMIT_MAIL_PER_15MIN:-3}
+      RATE_LIMIT_MAIL_PER_RECIPIENT_PER_15MIN: ${RATE_LIMIT_MAIL_PER_RECIPIENT_PER_15MIN:-3}
+    ports:
+      - "127.0.0.1:${API_HOST_PORT:-8080}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 256m
+    logging: *logging
+    networks:
+      backend:
+        # Godot's HTTPClient refuses host names shorter than 4 characters ("api"): the game server
+        # uses this alias.
+        aliases: [internal-api]
+
+  game_server:
+    build:
+      context: ./game_server
+      dockerfile: Dockerfile.gameserver
+    image: iceskating-game-server:local
+    restart: unless-stopped
+    environment:
+      # Internal listener of the API; must end with "/" (same convention as the registry baseUrl).
+      API_SERVER_URL: http://internal-api:3001/api/v1/
+      INTERNAL_API_SECRET: ${INTERNAL_API_SECRET}
+      WEBSOCKET_PORT: 7001
+      MAX_PLAYERS: ${MAX_PLAYERS:-32}
+    ports:
+      - "127.0.0.1:${GAME_HOST_PORT:-8081}:7001"
+    volumes:
+      # Godot user://: settings and the .map files from before migration 0002.
+      - "game_data:/home/gameserver/.local/share/godot/app_userdata/Ice Skating"
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 512m
+    logging: *logging
+    networks: [backend]
+
+networks:
+  backend: {}
+
+volumes:
+  db_data: {}
+  game_data: {}

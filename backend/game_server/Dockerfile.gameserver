@@ -1,0 +1,17 @@
+# Headless Godot dedicated server (Linux export of the IceSkating project, "Linux" preset).
+FROM ubuntu:22.04
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates \
+ && rm -rf /var/lib/apt/lists/* \
+ && useradd -m -s /bin/bash gameserver \
+ && mkdir -p "/home/gameserver/.local/share/godot/app_userdata/Ice Skating" \
+ && chown -R gameserver:gameserver /home/gameserver/.local
+
+WORKDIR /app
+COPY --chmod=755 build/IceSkating.x86_64 /app/IceSkating.x86_64
+COPY --chmod=755 start_server.sh /app/start_server.sh
+
+USER gameserver
+EXPOSE 7001
+CMD ["/app/start_server.sh"]

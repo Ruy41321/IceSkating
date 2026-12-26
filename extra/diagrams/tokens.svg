@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" width="1000" height="350" role="img">
+<title>Refresh token rotation with reuse detection</title>
+<style>text{font-family:"Segoe UI",Helvetica,Arial,sans-serif}.m{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace}</style>
+<defs><marker id="aa9c3dd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a9c3dd"/></marker><marker id="affc94d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffc94d"/></marker><marker id="a7cf3ff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7cf3ff"/></marker><marker id="aff7b72" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff7b72"/></marker><marker id="a7ee0a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7ee0a1"/></marker></defs>
+<rect width="1000" height="350" rx="16" fill="#12203a"/>
+<text x="30" y="48" font-size="18" fill="#eef5fa" text-anchor="start" font-weight="700" xml:space="preserve">Every refresh token works once</text>
+<rect x="30" y="70" width="175" height="76" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="117.5" y="104.0" font-size="17" fill="#eef5fa" text-anchor="middle" font-weight="700" xml:space="preserve">Log in</text>
+<text x="117.5" y="126.0" font-size="14" fill="#a9c3dd" text-anchor="middle" font-weight="400" xml:space="preserve">password, Argon2id</text>
+<rect x="285" y="70" width="175" height="76" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="372.5" y="104.0" font-size="17" fill="#eef5fa" text-anchor="middle" font-weight="700" xml:space="preserve">Token A</text>
+<text x="372.5" y="126.0" font-size="14" fill="#a9c3dd" text-anchor="middle" font-weight="400" xml:space="preserve">used: gives B</text>
+<rect x="540" y="70" width="175" height="76" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="627.5" y="104.0" font-size="17" fill="#eef5fa" text-anchor="middle" font-weight="700" xml:space="preserve">Token B</text>
+<text x="627.5" y="126.0" font-size="14" fill="#a9c3dd" text-anchor="middle" font-weight="400" xml:space="preserve">used: gives C</text>
+<rect x="795" y="70" width="175" height="76" rx="10" fill="#1c3050" stroke="#7ee0a1" stroke-width="1.5" />
+<text x="882.5" y="104.0" font-size="17" fill="#7ee0a1" text-anchor="middle" font-weight="700" xml:space="preserve">Token C</text>
+<text x="882.5" y="126.0" font-size="14" fill="#a9c3dd" text-anchor="middle" font-weight="400" xml:space="preserve">valid</text>
+<line x1="210" y1="108" x2="278" y2="108" stroke="#a9c3dd" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<line x1="465" y1="108" x2="533" y2="108" stroke="#a9c3dd" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<line x1="720" y1="108" x2="788" y2="108" stroke="#a9c3dd" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<rect x="285" y="218" width="175" height="76" rx="10" fill="#1c3050" stroke="#ff7b72" stroke-width="1.5" />
+<text x="372.5" y="252.0" font-size="17" fill="#ff7b72" text-anchor="middle" font-weight="700" xml:space="preserve">Token A again</text>
+<text x="372.5" y="274.0" font-size="14" fill="#a9c3dd" text-anchor="middle" font-weight="400" xml:space="preserve">a stolen copy</text>
+<line x1="372" y1="152" x2="372" y2="210" stroke="#ff7b72" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aff7b72)" stroke-dasharray="6 6"/>
+<line x1="466" y1="256" x2="532" y2="256" stroke="#ff7b72" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aff7b72)"/>
+<rect x="540" y="218" width="430" height="76" rx="10" fill="#1c3050" stroke="#ff7b72" stroke-width="1.5" />
+<text x="755.0" y="252.0" font-size="17" fill="#ff7b72" text-anchor="middle" font-weight="700" xml:space="preserve">The whole session is revoked</text>
+<text x="755.0" y="274.0" font-size="14" fill="#a9c3dd" text-anchor="middle" font-weight="400" xml:space="preserve">thief and owner both have to log in again</text>
+<line x1="882" y1="212" x2="882" y2="154" stroke="#ff7b72" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aff7b72)"/>
+<text x="500" y="328" font-size="15" fill="#a9c3dd" text-anchor="middle" font-weight="400" xml:space="preserve">The database holds only SHA-256 hashes, so a leaked table contains no usable token</text>
+</svg>

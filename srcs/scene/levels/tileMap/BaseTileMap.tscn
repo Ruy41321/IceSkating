@@ -1,0 +1,196 @@
+[gd_scene load_steps=29 format=3 uid="uid://bbl4ex2u1jr5v"]
+
+[ext_resource type="Script" path="res://scene/levels/tileMap/level_tile_map.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/tileset/floor_tiles_glacier.png" id="2_floor"]
+[ext_resource type="Texture2D" path="res://assets/tileset/wall_tiles_glacier.png" id="3_walls"]
+[ext_resource type="Shader" path="res://art/shader/ice_sheen.gdshader" id="4_ice"]
+[ext_resource type="Shader" path="res://art/shader/water_hole.gdshader" id="5_water"]
+[ext_resource type="Shader" path="res://art/shader/exit_glow.gdshader" id="6_exit"]
+[ext_resource type="Shader" path="res://art/shader/conveyor_scroll.gdshader" id="7_belt"]
+[ext_resource type="Shader" path="res://art/shader/vignette.gdshader" id="8_vignette"]
+
+[ext_resource type="Script" path="res://scene/levels/tileMap/cave_floor.gd" id="9_cave_script"]
+[ext_resource type="Shader" path="res://art/shader/cave_floor.gdshader" id="10_cave"]
+[ext_resource type="Texture2D" path="res://assets/tileset/cave_floor.png" id="11_cave_texture"]
+[ext_resource type="Script" path="res://scene/levels/tileMap/cave_props.gd" id="12_props"]
+
+[sub_resource type="ShaderMaterial" id="Mat_cave"]
+shader = ExtResource("10_cave")
+shader_parameter/cave_texture = ExtResource("11_cave_texture")
+
+[sub_resource type="ShaderMaterial" id="Mat_ice"]
+shader = ExtResource("4_ice")
+
+[sub_resource type="ShaderMaterial" id="Mat_hole"]
+shader = ExtResource("5_water")
+
+[sub_resource type="ShaderMaterial" id="Mat_exit"]
+shader = ExtResource("6_exit")
+
+[sub_resource type="ShaderMaterial" id="Mat_belt_right"]
+shader = ExtResource("7_belt")
+shader_parameter/direction = Vector2(1, 0)
+
+[sub_resource type="ShaderMaterial" id="Mat_belt_left"]
+shader = ExtResource("7_belt")
+shader_parameter/direction = Vector2(-1, 0)
+
+[sub_resource type="ShaderMaterial" id="Mat_belt_down"]
+shader = ExtResource("7_belt")
+shader_parameter/direction = Vector2(0, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_belt_up"]
+shader = ExtResource("7_belt")
+shader_parameter/direction = Vector2(0, -1)
+
+[sub_resource type="TileSetAtlasSource" id="Source_floor"]
+texture = ExtResource("2_floor")
+texture_region_size = Vector2i(32, 32)
+use_texture_padding = false
+0:0/0 = 0
+0:0/0/material = SubResource("Mat_ice")
+1:0/0 = 0
+1:0/0/material = SubResource("Mat_ice")
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+0:1/0/material = SubResource("Mat_exit")
+1:1/0 = 0
+1:1/0/material = SubResource("Mat_hole")
+2:1/0 = 0
+2:1/0/material = SubResource("Mat_belt_right")
+3:1/0 = 0
+3:1/0/material = SubResource("Mat_belt_left")
+0:2/0 = 0
+0:2/0/material = SubResource("Mat_belt_down")
+1:2/0 = 0
+1:2/0/material = SubResource("Mat_belt_up")
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="Source_walls"]
+texture = ExtResource("3_walls")
+texture_region_size = Vector2i(32, 40)
+use_texture_padding = false
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 4)
+1:0/0 = 0
+1:0/0/texture_origin = Vector2i(0, 4)
+2:0/0 = 0
+2:0/0/texture_origin = Vector2i(0, 4)
+3:0/0 = 0
+3:0/0/texture_origin = Vector2i(0, 4)
+0:1/0 = 0
+0:1/0/texture_origin = Vector2i(0, 4)
+1:1/0 = 0
+1:1/0/texture_origin = Vector2i(0, 4)
+2:1/0 = 0
+2:1/0/texture_origin = Vector2i(0, 4)
+3:1/0 = 0
+3:1/0/texture_origin = Vector2i(0, 4)
+0:2/0 = 0
+0:2/0/texture_origin = Vector2i(0, 4)
+1:2/0 = 0
+1:2/0/texture_origin = Vector2i(0, 4)
+2:2/0 = 0
+2:2/0/texture_origin = Vector2i(0, 4)
+3:2/0 = 0
+3:2/0/texture_origin = Vector2i(0, 4)
+0:3/0 = 0
+0:3/0/texture_origin = Vector2i(0, 4)
+1:3/0 = 0
+1:3/0/texture_origin = Vector2i(0, 4)
+2:3/0 = 0
+2:3/0/texture_origin = Vector2i(0, 4)
+3:3/0 = 0
+3:3/0/texture_origin = Vector2i(0, 4)
+
+[sub_resource type="TileSet" id="TileSet_level"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("Source_floor")
+sources/1 = SubResource("Source_walls")
+
+[sub_resource type="Gradient" id="Gradient_flake"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_flake"]
+gradient = SubResource("Gradient_flake")
+width = 8
+height = 8
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_snow_fade"]
+offsets = PackedFloat32Array(0, 0.15, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.8, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="Mat_vignette"]
+shader = ExtResource("8_vignette")
+
+[node name="BaseTileMap" type="TileMapLayer"]
+z_index = -2
+y_sort_enabled = true
+texture_filter = 1
+tile_set = SubResource("TileSet_level")
+script = ExtResource("1_script")
+
+[node name="CaveFloor" type="Node2D" parent="."]
+z_index = -1
+material = SubResource("Mat_cave")
+script = ExtResource("9_cave_script")
+
+[node name="Props" type="Node2D" parent="CaveFloor"]
+texture_filter = 4
+script = ExtResource("12_props")
+
+[node name="Shadows" type="TileMapLayer" parent="."]
+z_index = 1
+tile_set = SubResource("TileSet_level")
+
+[node name="Walls" type="TileMapLayer" parent="."]
+z_index = 2
+y_sort_enabled = true
+tile_set = SubResource("TileSet_level")
+
+[node name="Snow" type="CPUParticles2D" parent="."]
+z_index = 3
+amount = 60
+lifetime = 8.0
+preprocess = 8.0
+texture = SubResource("Texture_flake")
+emission_shape = 3
+emission_rect_extents = Vector2(400, 400)
+direction = Vector2(0.3, 1)
+spread = 15.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 22.0
+scale_amount_min = 0.25
+scale_amount_max = 0.6
+color_ramp = SubResource("Gradient_snow_fade")
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="Vignette" type="ColorRect" parent="Overlay"]
+material = SubResource("Mat_vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Fade" type="ColorRect" parent="Overlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

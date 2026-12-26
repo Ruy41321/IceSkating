@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://86ijrerfnc6c"]
+
+[ext_resource type="Script" uid="uid://bdab0m8kec32p" path="res://scene/levels/levelOffline/level_offline.gd" id="1_sj30p"]
+
+[node name="LevelOffline" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_sj30p")

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" width="1000" height="360" role="img">
+<title>From code to graphics and sound</title>
+<style>text{font-family:"Segoe UI",Helvetica,Arial,sans-serif}.m{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace}</style>
+<defs><marker id="aa9c3dd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a9c3dd"/></marker><marker id="affc94d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffc94d"/></marker><marker id="a7cf3ff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7cf3ff"/></marker><marker id="aff7b72" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff7b72"/></marker><marker id="a7ee0a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7ee0a1"/></marker></defs>
+<rect width="1000" height="360" rx="16" fill="#12203a"/>
+<text x="130" y="65" font-size="17" fill="#ffc94d" text-anchor="end" font-weight="700" xml:space="preserve">Tiles</text>
+<rect x="155" y="28" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="245" y="63" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">Colour palette</text>
+<line x1="339" y1="58" x2="357" y2="58" stroke="#a9c3dd" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<rect x="363" y="28" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="453" y="63" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">Painter script</text>
+<line x1="547" y1="58" x2="565" y2="58" stroke="#a9c3dd" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<rect x="571" y="28" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="661" y="63" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">Tile atlas</text>
+<line x1="755" y1="58" x2="773" y2="58" stroke="#a9c3dd" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<rect x="779" y="28" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="869" y="63" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">Shaders in the game</text>
+<text x="130" y="145" font-size="17" fill="#ffc94d" text-anchor="end" font-weight="700" xml:space="preserve">Characters</text>
+<rect x="155" y="108" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="245" y="143" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">3D model in code</text>
+<line x1="339" y1="138" x2="357" y2="138" stroke="#a9c3dd" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<rect x="363" y="108" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="453" y="143" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">Blender render</text>
+<line x1="547" y1="138" x2="565" y2="138" stroke="#a9c3dd" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<rect x="571" y="108" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="661" y="143" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">18-frame sheet</text>
+<line x1="755" y1="138" x2="773" y2="138" stroke="#a9c3dd" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<rect x="779" y="108" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="869" y="143" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">Shadow, ice spray</text>
+<text x="130" y="225" font-size="17" fill="#ffc94d" text-anchor="end" font-weight="700" xml:space="preserve">Music</text>
+<rect x="155" y="188" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="245" y="223" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">Score as code</text>
+<line x1="339" y1="218" x2="357" y2="218" stroke="#a9c3dd" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<rect x="363" y="188" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="453" y="223" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">Computed instruments</text>
+<line x1="547" y1="218" x2="565" y2="218" stroke="#a9c3dd" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<rect x="571" y="188" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="661" y="223" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">Day and night versions</text>
+<line x1="755" y1="218" x2="773" y2="218" stroke="#a9c3dd" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<rect x="779" y="188" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="869" y="223" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">Follows the theme</text>
+<text x="130" y="305" font-size="17" fill="#ffc94d" text-anchor="end" font-weight="700" xml:space="preserve">Effects</text>
+<rect x="155" y="268" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="245" y="303" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">CC0 recordings</text>
+<line x1="339" y1="298" x2="357" y2="298" stroke="#a9c3dd" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<rect x="363" y="268" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="453" y="303" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">Cut, filter, layer</text>
+<line x1="547" y1="298" x2="565" y2="298" stroke="#a9c3dd" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<rect x="571" y="268" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="661" y="303" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">Several variations</text>
+<line x1="755" y1="298" x2="773" y2="298" stroke="#a9c3dd" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aa9c3dd)"/>
+<rect x="779" y="268" width="180" height="60" rx="10" fill="#1c3050" stroke="#3b5a86" stroke-width="1.5" />
+<text x="869" y="303" font-size="15" fill="#eef5fa" text-anchor="middle" font-weight="600" xml:space="preserve">Never twice in a row</text>
+</svg>

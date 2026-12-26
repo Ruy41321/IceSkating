@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://cfetq2f1shkis"]
+
+[ext_resource type="Script" uid="uid://chv7e6kru501l" path="res://scene/startMenu/script/start_menu.gd" id="1_4jp4k"]
+[ext_resource type="PackedScene" uid="uid://btli7vl7oetpy" path="res://scene/panels/debugPanel/DebugPanel.tscn" id="8_xyf1y"]
+
+[node name="StartMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4jp4k")
+
+[node name="Server" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Server"
+
+[node name="DebugPanel" parent="." instance=ExtResource("8_xyf1y")]
+visible = false
+
+[connection signal="pressed" from="Server" to="." method="_on_server_pressed"]
